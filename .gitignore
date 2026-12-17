@@ -18,6 +18,11 @@ logs/
 # 测试中间文件
 docs/test_report.raw.txt
 
+# 演示录制中间产物
+docs/demo_frames/
+docs/demo_video.new.mp4
+docs/encode_debug*.txt
+
 # 临时文件
 *.tmp
 *.bak

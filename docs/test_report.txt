@@ -21,9 +21,8 @@ QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateS
 QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
 QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
 QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
-QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
-QINFO  : ChatTests::testGuiClientSmoke() GUI 测试期间事件循环心跳触发次数: 33
+QINFO  : ChatTests::testGuiClientSmoke() GUI 测试期间事件循环心跳触发次数: 29
 PASS   : ChatTests::testGuiClientSmoke()
 PASS   : ChatTests::cleanupTestCase()
-Totals: 15 passed, 0 failed, 0 skipped, 0 blacklisted, 14754ms
+Totals: 15 passed, 0 failed, 0 skipped, 0 blacklisted, 14315ms
 ********* Finished testing of ChatTests *********
