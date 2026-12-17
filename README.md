@@ -230,7 +230,7 @@ build\tests\Debug\ChatTests.exe -o docs\test_report.raw.txt,txt
 
 ## 相关文档
 
-- 实验报告：`实验4-实验报告-罗彬-2024414290324-简洁界面版.docx`（位于仓库上一级目录，含简洁界面截图、AI 辅助过程与测试分析）
+- 实验报告：`实验4-实验报告-罗彬-2024414290324.docx`（位于仓库上一级目录，含 AI 辅助过程与测试分析）
 - 自动化测试报告：[docs/test_report.txt](docs/test_report.txt)
 - GitHub 仓库：<https://github.com/weeeeek777/Qt-Experiment4-ChatRoom>
 - Git 提交记录：[docs/git_log.txt](docs/git_log.txt)
