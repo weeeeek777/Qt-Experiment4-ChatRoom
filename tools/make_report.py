@@ -66,7 +66,7 @@ def set_run_font(run, name=BODY_FONT, size=BODY_SIZE, bold=False, color=None):
     rfonts.set(qn("w:eastAsia"), BODY_FONT if name == CODE_FONT else name)
 
 
-def shade(paragraph, fill="F2F4F7"):
+def shade(paragraph, fill="F2F2F2"):
     ppr = paragraph._p.get_or_add_pPr()
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
@@ -94,7 +94,7 @@ def disable_grid_snap(paragraph):
         ppr.append(snap)
 
 
-def set_table_borders(table, size=4, color="B7C0CC"):
+def set_table_borders(table, size=4, color="BFBFBF"):
     tbl = table._tbl
     tblpr = tbl.tblPr
     borders = OxmlElement("w:tblBorders")
@@ -136,7 +136,7 @@ class ReportBuilder:
         p.paragraph_format.space_before = Pt(10)
         p.paragraph_format.space_after = Pt(4)
         p.paragraph_format.line_spacing = 1.2
-        set_run_font(p.add_run(text), size=Pt(13), bold=True, color=RGBColor(0x1B, 0x3A, 0x6B))
+        set_run_font(p.add_run(text), size=Pt(13), bold=True, color=RGBColor(0x00, 0x00, 0x00))
         return p
 
     def h2(self, text):
@@ -145,7 +145,7 @@ class ReportBuilder:
         p.paragraph_format.space_before = Pt(8)
         p.paragraph_format.space_after = Pt(2)
         p.paragraph_format.line_spacing = 1.2
-        set_run_font(p.add_run(text), size=Pt(12), bold=True, color=RGBColor(0x2D, 0x3E, 0x50))
+        set_run_font(p.add_run(text), size=Pt(12), bold=True, color=RGBColor(0x00, 0x00, 0x00))
         return p
 
     def body(self, text, indent=True):
@@ -193,7 +193,7 @@ class ReportBuilder:
             cap.paragraph_format.space_after = Pt(6)
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
             set_run_font(cap.add_run(caption), size=CAPTION_SIZE,
-                         color=RGBColor(0x55, 0x60, 0x70))
+                         color=RGBColor(0x00, 0x00, 0x00))
         return p
 
     def image(self, path, caption, width=None):
@@ -212,7 +212,7 @@ class ReportBuilder:
         cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         cap.paragraph_format.space_before = Pt(0)
         cap.paragraph_format.space_after = Pt(8)
-        set_run_font(cap.add_run(caption), size=CAPTION_SIZE, color=RGBColor(0x55, 0x60, 0x70))
+        set_run_font(cap.add_run(caption), size=CAPTION_SIZE, color=RGBColor(0x00, 0x00, 0x00))
 
     def table(self, header, rows, widths=None, caption=None, font_size=Pt(9)):
         t = self.cell.add_table(rows=1, cols=len(header))
@@ -225,7 +225,7 @@ class ReportBuilder:
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.space_after = Pt(1)
             set_run_font(p.add_run(text), size=font_size, bold=True)
-            shade(p, "E8EEF7")
+            shade(p, "E7E6E6")
             hdr[i].vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         for row in rows:
             cells = t.add_row().cells
@@ -248,7 +248,7 @@ class ReportBuilder:
             cap.paragraph_format.space_before = Pt(2)
             cap.paragraph_format.space_after = Pt(8)
             set_run_font(cap.add_run(caption), size=CAPTION_SIZE,
-                         color=RGBColor(0x55, 0x60, 0x70))
+                         color=RGBColor(0x00, 0x00, 0x00))
         return t
 
 
@@ -795,6 +795,24 @@ def build_summary_section(b):
            "“正常路径看不出问题、异常路径才暴露”的地方。")
 
 
+def blacken_hyperlinks(document):
+    """模板里的超链接没有显式颜色、会继承 Hyperlink 样式的蓝色，这里统一改为黑色。"""
+    for hyperlink in document.element.body.iter(qn("w:hyperlink")):
+        for run in hyperlink.iter(qn("w:r")):
+            rpr = run.find(qn("w:rPr"))
+            if rpr is None:
+                rpr = OxmlElement("w:rPr")
+                run.insert(0, rpr)
+            color = rpr.find(qn("w:color"))
+            if color is None:
+                color = OxmlElement("w:color")
+                rpr.append(color)
+            color.set(qn("w:val"), "000000")
+            for attr in ("w:themeColor", "w:themeShade", "w:themeTint"):
+                if color.get(qn(attr)) is not None:
+                    del color.attrib[qn(attr)]
+
+
 # ---------------------------------------------------------------------------
 # 主流程
 # ---------------------------------------------------------------------------
@@ -825,6 +843,7 @@ def main():
     build_git_section(builder)
     build_test_section(builder)
     build_summary_section(builder)
+    blacken_hyperlinks(document)
 
     document.save(args.output)
     print("已生成：%s" % args.output)
