@@ -107,7 +107,7 @@ int main(int argc, char *argv[])
 
     // 1) 未连接状态下的登录页（用于展示界面布局）
     ClientWindow loginPreview;
-    loginPreview.resize(860, 620);
+    loginPreview.resize(800, 600);
     loginPreview.show();
     loginPreview.findChild<QLineEdit *>(QStringLiteral("ipEdit"))->setText(QStringLiteral("127.0.0.1"));
     loginPreview.findChild<QSpinBox *>(QStringLiteral("portSpin"))->setValue(port);
@@ -116,7 +116,7 @@ int main(int argc, char *argv[])
 
     // 2) 启动服务器
     ServerWindow serverWindow;
-    serverWindow.resize(900, 620);
+    serverWindow.resize(800, 560);
     serverWindow.show();
     if (!serverWindow.startOnPort(port)) {
         qCritical("服务器启动失败，截图中止");
@@ -128,9 +128,9 @@ int main(int argc, char *argv[])
     ClientWindow alice;
     ClientWindow bob;
     ClientWindow carol;
-    alice.resize(860, 620);
-    bob.resize(860, 620);
-    carol.resize(860, 620);
+    alice.resize(800, 600);
+    bob.resize(800, 600);
+    carol.resize(800, 600);
     alice.show();
     bob.show();
     carol.show();
@@ -210,7 +210,7 @@ int main(int argc, char *argv[])
 
     // 7) 重名登录被拒绝（内联提示，不弹模态框）
     ClientWindow duplicate;
-    duplicate.resize(860, 620);
+    duplicate.resize(800, 600);
     duplicate.show();
     duplicate.beginLogin(QStringLiteral("127.0.0.1"), port, QStringLiteral("bob"));
     if (!waitFor([&] {
@@ -249,7 +249,7 @@ int main(int argc, char *argv[])
     // 9) 主动退出：bob 离开后，其他人的用户列表立即更新
     if (!waitFor([&] {
             const auto list = bob.findChild<QListWidget *>(QStringLiteral("userList"));
-            return !list->findItems(QStringLiteral("bob（我）"), Qt::MatchExactly).isEmpty();
+            return !list->findItems(QStringLiteral("bob*"), Qt::MatchExactly).isEmpty();
         })) {
         qCritical("bob 用户列表未就绪");
         return 1;
@@ -281,7 +281,7 @@ int main(int argc, char *argv[])
 
     // 11) 连接失败：服务器已停止，再连接同一端口
     ClientWindow connectFail;
-    connectFail.resize(860, 620);
+    connectFail.resize(800, 600);
     connectFail.show();
     connectFail.beginLogin(QStringLiteral("127.0.0.1"), port, QStringLiteral("alice"));
     if (!waitFor([&] {

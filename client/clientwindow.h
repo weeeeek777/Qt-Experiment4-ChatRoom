@@ -50,11 +50,9 @@ private:
     void switchToChat();
     void switchToLogin(const QString &statusText, bool error);
     void updateTargetCombo(const QStringList &users);
-    void appendMessageHtml(const QString &html);
     void appendChatLine(const QString &html);
-    void appendSystemLine(const QString &text, const QString &time = QString());
-    void appendPrivateLine(const QString &sender, const QString &to, const QString &text,
-                           const QString &time);
+    void appendSystemLine(const QString &text);
+    void appendPrivateLine(const QString &sender, const QString &to, const QString &text);
     void sendCurrent();
 
     ChatClient m_client;
@@ -68,10 +66,8 @@ private:
     QPushButton *m_loginButton = nullptr;
     QLabel *m_loginStatus = nullptr;
 
-    QLabel *m_chatStatus = nullptr;
     QTextBrowser *m_messageView = nullptr;
     QListWidget *m_userList = nullptr;
-    QLabel *m_userCountLabel = nullptr;
     QComboBox *m_targetCombo = nullptr;
     QLineEdit *m_inputEdit = nullptr;
     QPushButton *m_sendButton = nullptr;

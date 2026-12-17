@@ -1104,7 +1104,7 @@ void ChatTests::testGuiClientSmoke()
     QCOMPARE(stack2->currentWidget()->objectName(), QStringLiteral("loginPage"));
     QCOMPARE(status2->text(), QStringLiteral("已退出聊天室"));
     QVERIFY(waitFor([list1] { return list1->count() == 1; }));
-    QCOMPARE(list1->item(0)->text(), QStringLiteral("alice（我）"));
+    QCOMPARE(list1->item(0)->text(), QStringLiteral("alice*"));
     QCOMPARE(stack1->currentWidget()->objectName(), QStringLiteral("chatPage"));
 
     // 服务器状态栏

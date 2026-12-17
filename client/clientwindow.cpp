@@ -19,33 +19,26 @@
 
 namespace {
 const char *kClientStyle = R"(
-QWidget#clientRoot { background: #f2f5f7; }
-QWidget#titleBanner { background: #0b9e82; border-radius: 8px; }
-QLabel#bannerSub { color: #d9fff6; font-size: 12px; }
-QFrame#loginCard { background: white; border: 1px solid #dbe4ea; border-radius: 14px; }
-QLabel#cardTitle { font-size: 18px; font-weight: 700; color: #0f2e2a; }
-QLabel#cardHint { color: #7b8794; font-size: 12px; }
-QLineEdit, QSpinBox, QComboBox { border: 1px solid #c7d3dc; border-radius: 6px; min-height: 32px;
-                                 padding: 0 8px; background: white; color: #1f2d3a; }
+QWidget#clientRoot { background: #ffffff; color: #1f1f1f; }
+QLabel { color: #1f1f1f; }
+QWidget#titleBanner { background: #0b9e82; }
+QLabel#titleLabel { color: #ffffff; font-size: 28px; font-weight: 700; }
+QFrame#loginCard { background: #ffffff; border: 1px solid #9aa5b1; border-radius: 14px; }
+QLineEdit, QSpinBox, QComboBox { background: #ffffff; color: #1f1f1f; border: 1px solid #9aa5b1;
+                                border-radius: 3px; min-height: 24px; padding: 2px 6px; }
 QLineEdit:focus, QSpinBox:focus, QComboBox:focus { border: 1px solid #0b9e82; }
-QLineEdit:disabled, QSpinBox:disabled { background: #f1f4f6; color: #8a97a3; }
-QPushButton#loginButton, QPushButton#sendButton { background: #0b9e82; color: white; border: none;
-                                                  border-radius: 6px; min-height: 34px; padding: 0 18px;
-                                                  font-weight: 600; }
-QPushButton#loginButton:hover, QPushButton#sendButton:hover { background: #0a8a72; }
-QPushButton#loginButton:disabled, QPushButton#sendButton:disabled { background: #b7d9d2; color: #f1fffb; }
-QPushButton#exitButton { background: white; color: #b42318; border: 1px solid #f0b4ad;
-                         border-radius: 6px; min-height: 34px; padding: 0 18px; font-weight: 600; }
-QPushButton#exitButton:hover { background: #fff3f1; }
-QTextBrowser#messageView { background: white; border: 1px solid #dbe4ea; border-radius: 8px;
-                           padding: 8px; font-size: 14px; }
-QListWidget#userList { background: white; color: #1f2d3a; border: 1px solid #dbe4ea;
-                       border-radius: 8px; padding: 4px; font-size: 14px; }
-QListWidget#userList::item { padding: 6px 4px; border-radius: 4px; }
-QListWidget#userList::item:selected { background: #dcf5ef; color: #0b5e50; }
-QLabel#userCountLabel { color: #334e68; font-weight: 700; }
-QLabel#chatStatus { color: #52606d; font-size: 12px; }
-QLabel#loginStatus { font-size: 13px; }
+QLineEdit:disabled, QSpinBox:disabled, QComboBox:disabled { background: #f2f2f2; color: #888888; }
+QPushButton { background: #f4f4f4; color: #1f1f1f; border: 1px solid #9aa5b1; border-radius: 4px;
+              min-height: 26px; padding: 2px 14px; }
+QPushButton:hover { background: #e8f5f1; border-color: #0b9e82; }
+QPushButton:disabled { background: #f2f2f2; color: #999999; border-color: #c8cdd3; }
+QTextBrowser#messageView { background: #ffffff; color: #1f1f1f; border: 1px solid #9aa5b1;
+                           font-size: 13px; }
+QListWidget#userList { background: #ffffff; color: #1f1f1f; border: 1px solid #9aa5b1;
+                       font-size: 13px; }
+QListWidget#userList::item { padding: 3px 2px; }
+QListWidget#userList::item:selected { background: #d9f2ec; color: #1f1f1f; }
+QLabel#loginStatus { font-size: 12px; }
 )";
 
 QString escapeHtml(const QString &text)
@@ -59,28 +52,22 @@ ClientWindow::ClientWindow(QWidget *parent)
 {
     setObjectName(QStringLiteral("clientRoot"));
     setWindowTitle(QStringLiteral("聊天室客户端 - 罗彬（2024414290324）"));
-    resize(860, 620);
+    resize(800, 600);
     setStyleSheet(QString::fromLatin1(kClientStyle));
 
     auto *root = new QVBoxLayout(this);
-    root->setContentsMargins(14, 14, 14, 14);
-    root->setSpacing(12);
+    root->setContentsMargins(0, 0, 0, 0);
+    root->setSpacing(0);
 
     auto *banner = new QWidget(this);
     banner->setObjectName(QStringLiteral("titleBanner"));
+    banner->setFixedHeight(64);
     auto *bannerLayout = new QHBoxLayout(banner);
-    bannerLayout->setContentsMargins(22, 0, 22, 0);
-    bannerLayout->setSpacing(10);
+    bannerLayout->setContentsMargins(18, 0, 18, 0);
     auto *title = new QLabel(QStringLiteral("罗彬的聊天室（2024414290324）"), banner);
     title->setObjectName(QStringLiteral("titleLabel"));
-    title->setStyleSheet(QStringLiteral("color:white;font-size:26px;font-weight:700;"));
-    auto *sub = new QLabel(QStringLiteral("Qt 多线程聊天室 · 实验四"), banner);
-    sub->setObjectName(QStringLiteral("bannerSub"));
-    sub->setStyleSheet(QStringLiteral("color:#d9fff6;font-size:12px;"));
     bannerLayout->addWidget(title);
     bannerLayout->addStretch();
-    bannerLayout->addWidget(sub, 0, Qt::AlignBottom | Qt::AlignVCenter);
-    banner->setMinimumHeight(70);
     root->addWidget(banner);
 
     m_stack = new QStackedWidget(this);
@@ -91,25 +78,20 @@ ClientWindow::ClientWindow(QWidget *parent)
     m_loginPage = new QWidget(m_stack);
     m_loginPage->setObjectName(QStringLiteral("loginPage"));
     auto *loginOuter = new QVBoxLayout(m_loginPage);
-    loginOuter->setContentsMargins(0, 0, 0, 0);
+    loginOuter->setContentsMargins(12, 12, 12, 12);
     loginOuter->addStretch(1);
     auto *cardRow = new QHBoxLayout();
     cardRow->addStretch(1);
     auto *card = new QFrame(m_loginPage);
     card->setObjectName(QStringLiteral("loginCard"));
-    card->setFixedWidth(470);
+    card->setFixedWidth(380);
     auto *cardLayout = new QVBoxLayout(card);
-    cardLayout->setContentsMargins(30, 24, 30, 24);
-    cardLayout->setSpacing(14);
-
-    auto *cardTitle = new QLabel(QStringLiteral("登录聊天室"), card);
-    cardTitle->setObjectName(QStringLiteral("cardTitle"));
-    cardTitle->setAlignment(Qt::AlignCenter);
-    cardLayout->addWidget(cardTitle);
+    cardLayout->setContentsMargins(26, 22, 26, 22);
+    cardLayout->setSpacing(12);
 
     auto *form = new QFormLayout();
-    form->setHorizontalSpacing(12);
-    form->setVerticalSpacing(12);
+    form->setHorizontalSpacing(10);
+    form->setVerticalSpacing(10);
     form->setLabelAlignment(Qt::AlignRight | Qt::AlignVCenter);
     m_ipEdit = new QLineEdit(card);
     m_ipEdit->setObjectName(QStringLiteral("ipEdit"));
@@ -119,12 +101,13 @@ ClientWindow::ClientWindow(QWidget *parent)
     m_portSpin->setObjectName(QStringLiteral("portSpin"));
     m_portSpin->setRange(1024, 65535);
     m_portSpin->setValue(ChatProtocol::kDefaultPort);
+    m_portSpin->setButtonSymbols(QAbstractSpinBox::NoButtons);
     m_nickEdit = new QLineEdit(card);
     m_nickEdit->setObjectName(QStringLiteral("nickEdit"));
     m_nickEdit->setMaxLength(ChatProtocol::kMaxNicknameLength);
     m_nickEdit->setPlaceholderText(QStringLiteral("1-20 个字符，不能包含空格"));
-    form->addRow(QStringLiteral("服务器 IP 地址："), m_ipEdit);
-    form->addRow(QStringLiteral("服务器端口："), m_portSpin);
+    form->addRow(QStringLiteral("服务器IP地址："), m_ipEdit);
+    form->addRow(QStringLiteral("端口："), m_portSpin);
     form->addRow(QStringLiteral("昵称："), m_nickEdit);
     cardLayout->addLayout(form);
 
@@ -132,9 +115,8 @@ ClientWindow::ClientWindow(QWidget *parent)
     m_loginStatus->setObjectName(QStringLiteral("loginStatus"));
     m_loginStatus->setAlignment(Qt::AlignCenter);
     m_loginStatus->setWordWrap(true);
-    m_loginStatus->setMinimumHeight(22);
-    m_loginStatus->setText(QStringLiteral("请填写服务器地址和昵称后登录"));
-    m_loginStatus->setStyleSheet(QStringLiteral("color:#7b8794;font-size:13px;"));
+    m_loginStatus->setText(QString());
+    m_loginStatus->hide();
     cardLayout->addWidget(m_loginStatus);
 
     auto *loginButtonRow = new QHBoxLayout();
@@ -142,15 +124,10 @@ ClientWindow::ClientWindow(QWidget *parent)
     m_loginButton = new QPushButton(QStringLiteral("登录聊天室"), card);
     m_loginButton->setObjectName(QStringLiteral("loginButton"));
     m_loginButton->setDefault(true);
-    m_loginButton->setMinimumWidth(140);
+    m_loginButton->setMinimumWidth(100);
     loginButtonRow->addWidget(m_loginButton);
     loginButtonRow->addStretch();
     cardLayout->addLayout(loginButtonRow);
-
-    auto *hint = new QLabel(QStringLiteral("同一昵称不能重复登录；登录后所有成员可以看到彼此。"), card);
-    hint->setObjectName(QStringLiteral("cardHint"));
-    hint->setAlignment(Qt::AlignCenter);
-    cardLayout->addWidget(hint);
 
     cardRow->addWidget(card);
     cardRow->addStretch(1);
@@ -162,15 +139,11 @@ ClientWindow::ClientWindow(QWidget *parent)
     m_chatPage = new QWidget(m_stack);
     m_chatPage->setObjectName(QStringLiteral("chatPage"));
     auto *chatLayout = new QVBoxLayout(m_chatPage);
-    chatLayout->setContentsMargins(0, 0, 0, 0);
+    chatLayout->setContentsMargins(12, 12, 12, 12);
     chatLayout->setSpacing(8);
 
-    m_chatStatus = new QLabel(m_chatPage);
-    m_chatStatus->setObjectName(QStringLiteral("chatStatus"));
-    chatLayout->addWidget(m_chatStatus);
-
     auto *chatBody = new QHBoxLayout();
-    chatBody->setSpacing(10);
+    chatBody->setSpacing(8);
 
     m_messageView = new QTextBrowser(m_chatPage);
     m_messageView->setObjectName(QStringLiteral("messageView"));
@@ -178,27 +151,21 @@ ClientWindow::ClientWindow(QWidget *parent)
     m_messageView->setOpenExternalLinks(false);
     chatBody->addWidget(m_messageView, 1);
 
-    auto *rightPanel = new QVBoxLayout();
-    rightPanel->setSpacing(6);
-    m_userCountLabel = new QLabel(QStringLiteral("在线用户（0）"), m_chatPage);
-    m_userCountLabel->setObjectName(QStringLiteral("userCountLabel"));
-    rightPanel->addWidget(m_userCountLabel);
     m_userList = new QListWidget(m_chatPage);
     m_userList->setObjectName(QStringLiteral("userList"));
-    m_userList->setFixedWidth(190);
+    m_userList->setFixedWidth(160);
     m_userList->setSelectionMode(QAbstractItemView::SingleSelection);
     m_userList->setToolTip(QStringLiteral("双击某个用户，可以把私聊对象切换为他/她"));
-    rightPanel->addWidget(m_userList, 1);
-    chatBody->addLayout(rightPanel);
+    chatBody->addWidget(m_userList);
     chatLayout->addLayout(chatBody, 1);
 
     auto *inputRow = new QHBoxLayout();
-    inputRow->setSpacing(8);
+    inputRow->setSpacing(6);
     m_targetCombo = new QComboBox(m_chatPage);
     m_targetCombo->setObjectName(QStringLiteral("targetCombo"));
-    m_targetCombo->setMinimumWidth(150);
+    m_targetCombo->setFixedWidth(110);
     m_targetCombo->setToolTip(QStringLiteral("默认发送给所有人；选择某个用户则只由服务器中转给他/她"));
-    m_targetCombo->addItem(QStringLiteral("发送给：所有人"), QString());
+    m_targetCombo->addItem(QStringLiteral("所有人"), QString());
     inputRow->addWidget(m_targetCombo);
 
     m_inputEdit = new QLineEdit(m_chatPage);
@@ -209,12 +176,12 @@ ClientWindow::ClientWindow(QWidget *parent)
 
     m_sendButton = new QPushButton(QStringLiteral("发送"), m_chatPage);
     m_sendButton->setObjectName(QStringLiteral("sendButton"));
-    m_sendButton->setMinimumWidth(84);
+    m_sendButton->setFixedWidth(64);
     inputRow->addWidget(m_sendButton);
 
     m_exitButton = new QPushButton(QStringLiteral("退出"), m_chatPage);
     m_exitButton->setObjectName(QStringLiteral("exitButton"));
-    m_exitButton->setMinimumWidth(84);
+    m_exitButton->setFixedWidth(64);
     inputRow->addWidget(m_exitButton);
     chatLayout->addLayout(inputRow);
 
@@ -267,8 +234,9 @@ void ClientWindow::showLoginStatus(const QString &text, bool error)
 {
     m_loginStatus->setText(text);
     m_loginStatus->setStyleSheet(error
-                                     ? QStringLiteral("color:#b42318;font-size:13px;font-weight:600;")
-                                     : QStringLiteral("color:#0b7a66;font-size:13px;"));
+                                     ? QStringLiteral("color:#b42318;font-size:12px;font-weight:600;")
+                                     : QStringLiteral("color:#555555;font-size:12px;"));
+    m_loginStatus->setVisible(!text.isEmpty());
 }
 
 void ClientWindow::onLoginClicked()
@@ -286,23 +254,19 @@ void ClientWindow::onLoginClicked()
     m_serverAddress = QStringLiteral("%1:%2").arg(host).arg(port);
     setLoginBusy(true);
     showLoginStatus(QStringLiteral("正在连接服务器……"), false);
-    m_loginStatus->setStyleSheet(QStringLiteral("color:#52606d;font-size:13px;"));
 }
 
 void ClientWindow::onLoginSucceeded(const QString &username)
 {
+    Q_UNUSED(username);
     m_loggedIn = true;
     setLoginBusy(false);
+    m_loginStatus->hide();
     switchToChat();
     m_messageView->clear();
     m_targetCombo->clear();
-    m_targetCombo->addItem(QStringLiteral("发送给：所有人"), QString());
+    m_targetCombo->addItem(QStringLiteral("所有人"), QString());
     m_targetCombo->setCurrentIndex(0);
-    m_chatStatus->setText(QStringLiteral("当前用户：%1  ·  服务器：%2  ·  在线 %3 人")
-                              .arg(username, m_serverAddress)
-                              .arg(m_client.users().size()));
-    appendSystemLine(QStringLiteral("登录成功，欢迎你，%1！").arg(username));
-    appendSystemLine(QStringLiteral("当前在线 %1 人").arg(m_client.users().size()));
     m_inputEdit->setFocus();
 }
 
@@ -338,11 +302,11 @@ void ClientWindow::switchToLogin(const QString &statusText, bool error)
     setLoginBusy(false);
     if (!statusText.isEmpty())
         showLoginStatus(statusText, error);
+    else
+        m_loginStatus->hide();
     m_userList->clear();
-    m_userCountLabel->setText(QStringLiteral("在线用户（0）"));
     m_targetCombo->clear();
-    m_targetCombo->addItem(QStringLiteral("发送给：所有人"), QString());
-    m_chatStatus->clear();
+    m_targetCombo->addItem(QStringLiteral("所有人"), QString());
     m_inputEdit->clear();
     m_nickEdit->setFocus();
     m_nickEdit->selectAll();
@@ -407,49 +371,39 @@ void ClientWindow::onExitClicked()
 
 void ClientWindow::onMessageReceived(const QString &sender, const QString &text, const QString &time)
 {
+    Q_UNUSED(time);
     if (!m_loggedIn)
         return;
-    const bool self = (sender == m_client.username());
-    const QString timeText = time.isEmpty() ? ChatProtocol::timeText() : time;
-    const QString senderColor = self ? QStringLiteral("#0b7a66") : QStringLiteral("#2563eb");
-    QString html;
-    html += QStringLiteral("<div style='margin:5px 0;'>");
-    html += QStringLiteral("<span style='color:#8a97a3;font-size:12px;'>[%1]</span> ").arg(escapeHtml(timeText));
-    html += QStringLiteral("<span style='color:%1;font-weight:700;'>%2</span>：").arg(senderColor, escapeHtml(sender));
-    html += QStringLiteral("<span style='color:#1f2933;'>%1</span>").arg(escapeHtml(text));
-    html += QStringLiteral("</div>");
-    appendMessageHtml(html);
+    const QString html =
+        QStringLiteral("<div style='margin:4px 0;color:#1f1f1f;'>"
+                       "<span style='font-weight:600;'>%1</span> : %2</div>")
+            .arg(escapeHtml(sender), escapeHtml(text));
+    appendChatLine(html);
 }
 
 void ClientWindow::onPrivateMessageReceived(const QString &sender, const QString &to,
                                             const QString &text, const QString &time)
 {
+    Q_UNUSED(time);
     if (!m_loggedIn)
         return;
-    appendPrivateLine(sender, to, text, time);
+    appendPrivateLine(sender, to, text);
 }
 
-void ClientWindow::appendPrivateLine(const QString &sender, const QString &to, const QString &text,
-                                     const QString &time)
+void ClientWindow::appendPrivateLine(const QString &sender, const QString &to, const QString &text)
 {
-    const QString timeText = time.isEmpty() ? ChatProtocol::timeText() : time;
     const bool outgoing = (sender == m_client.username());
     const bool incoming = (to == m_client.username());
-    QString html;
-    html += QStringLiteral("<div style='margin:5px 0;'>");
-    html += QStringLiteral("<span style='color:#8a97a3;font-size:12px;'>[%1]</span> ").arg(escapeHtml(timeText));
-    html += QStringLiteral("<span style='color:#7c3aed;font-weight:700;background:#f1e9ff;border-radius:4px;"
-                           "padding:1px 6px;'>%1</span> ")
-                .arg(outgoing ? QStringLiteral("私聊（我 → %1）").arg(escapeHtml(to))
-                              : incoming ? QStringLiteral("私聊（%1 → 我）").arg(escapeHtml(sender))
-                                         : QStringLiteral("私聊（%1 → %2）").arg(escapeHtml(sender), escapeHtml(to)));
-    html += QStringLiteral("<span style='color:#4c1d95;'>%1</span>").arg(escapeHtml(text));
-    html += QStringLiteral("</div>");
-    appendMessageHtml(html);
-}
-
-void ClientWindow::appendMessageHtml(const QString &html)
-{
+    const QString label = outgoing
+                              ? QStringLiteral("私聊（我 → %1）").arg(escapeHtml(to))
+                              : incoming
+                                    ? QStringLiteral("私聊（%1 → 我）").arg(escapeHtml(sender))
+                                    : QStringLiteral("私聊（%1 → %2）")
+                                          .arg(escapeHtml(sender), escapeHtml(to));
+    const QString html =
+        QStringLiteral("<div style='margin:4px 0;color:#1f1f1f;'>"
+                       "<span style='color:#7c3aed;font-weight:600;'>%1</span> : %2</div>")
+            .arg(label, escapeHtml(text));
     appendChatLine(html);
 }
 
@@ -460,13 +414,11 @@ void ClientWindow::appendChatLine(const QString &html)
     bar->setValue(bar->maximum());
 }
 
-void ClientWindow::appendSystemLine(const QString &text, const QString &time)
+void ClientWindow::appendSystemLine(const QString &text)
 {
-    QString html = QStringLiteral("<div align='center' style='margin:6px 0;color:#7b8794;font-size:12px;'>");
-    if (!time.isEmpty())
-        html += QStringLiteral("[%1] · ").arg(escapeHtml(time));
-    html += escapeHtml(text);
-    html += QStringLiteral("</div>");
+    const QString html = QStringLiteral("<div align='center' style='margin:4px 0;color:#777777;"
+                                        "font-size:12px;'>%1</div>")
+                             .arg(escapeHtml(text));
     appendChatLine(html);
 }
 
@@ -476,24 +428,16 @@ void ClientWindow::onUserListChanged(const QStringList &users)
     m_userList->clear();
     for (const QString &name : users) {
         const bool isSelf = (name == self);
-        auto *item = new QListWidgetItem(isSelf ? QStringLiteral("%1（我）").arg(name) : name);
+        auto *item = new QListWidgetItem(isSelf ? QStringLiteral("%1*").arg(name) : name);
         item->setData(Qt::UserRole, name);
+        item->setForeground(QColor(QStringLiteral("#1f1f1f")));
         if (isSelf) {
             QFont font = item->font();
             font.setBold(true);
             item->setFont(font);
-            item->setForeground(QColor(QStringLiteral("#0b7a66")));
-        } else {
-            // 显式设置颜色，避免某些系统深色主题下未选中项文字与白色背景同色而“看不见”
-            item->setForeground(QColor(QStringLiteral("#1f2d3a")));
+            item->setToolTip(QStringLiteral("带 * 的是你自己"));
         }
         m_userList->addItem(item);
-    }
-    m_userCountLabel->setText(QStringLiteral("在线用户（%1）").arg(users.size()));
-    if (m_loggedIn) {
-        m_chatStatus->setText(QStringLiteral("当前用户：%1  ·  服务器：%2  ·  在线 %3 人")
-                                  .arg(self, m_serverAddress)
-                                  .arg(users.size()));
     }
     updateTargetCombo(users);
 }
@@ -504,7 +448,7 @@ void ClientWindow::updateTargetCombo(const QStringList &users)
     const QString previous = m_targetCombo->currentData().toString();
     m_targetCombo->blockSignals(true);
     m_targetCombo->clear();
-    m_targetCombo->addItem(QStringLiteral("发送给：所有人"), QString());
+    m_targetCombo->addItem(QStringLiteral("所有人"), QString());
     for (const QString &name : users) {
         if (name == self)
             continue;
@@ -537,9 +481,9 @@ void ClientWindow::onUserDoubleClicked(QListWidgetItem *item)
 
 void ClientWindow::onSystemMessage(const QString &text, const QString &time)
 {
-    if (!m_loggedIn)
-        return;
-    appendSystemLine(text, time);
+    // 按简洁界面的要求，加入/退出只通过在线用户列表体现，不在消息区重复刷屏。
+    Q_UNUSED(text);
+    Q_UNUSED(time);
 }
 
 void ClientWindow::onErrorReceived(const QString &text)
@@ -548,11 +492,9 @@ void ClientWindow::onErrorReceived(const QString &text)
         showLoginStatus(text, true);
         return;
     }
-    QString html;
-    html += QStringLiteral("<div style='margin:5px 0;color:#b42318;font-size:13px;'>");
-    html += QStringLiteral("<b>服务器提示：</b>");
-    html += escapeHtml(text);
-    html += QStringLiteral("</div>");
+    const QString html = QStringLiteral("<div style='margin:4px 0;color:#b42318;font-size:13px;'>"
+                                        "<b>服务器提示：</b>%1</div>")
+                             .arg(escapeHtml(text));
     appendChatLine(html);
 }
 

@@ -169,7 +169,8 @@ scripts\run_client.bat
 
 - 登录页与聊天页使用 `QStackedWidget` 切换；登录状态、失败原因都在卡片内显示，不弹出阻塞式模态框。
 - `QTextBrowser` 富文本默认会解释 HTML，所有昵称与消息先 `toHtmlEscaped()`，防止消息注入界面。
-- 用户列表中的自己被标记“（我）”；私聊对象通过下拉框或双击列表选择，对方离线时自动切回“所有人”。
+- 界面采用简洁白底布局：客户端顶部是写有“罗彬的聊天室（2024414290324）”的绿色横幅，登录页是一张小卡片，聊天页左侧消息区、右侧在线用户列表，底部是私聊下拉框、输入框、发送和退出按钮；服务器页是端口/启动/停止/清空按钮、运行状态、日志与线程池统计。
+- 用户列表中的自己在昵称后加 `*` 并加粗；私聊对象通过“私聊 → 昵称”下拉框或双击列表选择，对方离线时自动切回“所有人”。
 - 发送按钮、Enter 发送、退出按钮的状态与输入校验在客户端本地先做一次，服务器端再做权威校验。
 
 ## 自动化测试
@@ -204,7 +205,7 @@ build\tests\Debug\ChatTests.exe -o docs\test_report.raw.txt,txt
 12. `testChatClientConnectionFailureAndTimeout`：连接被拒绝与登录超时；
 13. `testGuiClientSmoke`：真实 `ServerWindow` / `ClientWindow` 登录、重名提示、退出、停服回登录页、HTML 转义与事件循环心跳。
 
-最近一次运行结果：**15 passed, 0 failed, 0 skipped**（Qt 6.11.2 / MSVC Debug，约 14.8 秒），
+最近一次运行结果：**15 passed, 0 failed, 0 skipped**（Qt 6.11.2 / MSVC Debug，约 14.2 秒），
 完整输出见 [docs/test_report.txt](docs/test_report.txt)。
 
 ## 截图与演示

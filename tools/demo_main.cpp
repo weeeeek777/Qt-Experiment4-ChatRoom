@@ -337,10 +337,10 @@ int main(int argc, char *argv[])
     ClientWindow alice;
     ClientWindow bob;
     ClientWindow carol;
-    prepareWindow(serverWindow, 900, 620);
-    prepareWindow(alice, 860, 620);
-    prepareWindow(bob, 860, 620);
-    prepareWindow(carol, 860, 620);
+    prepareWindow(serverWindow, 800, 560);
+    prepareWindow(alice, 800, 600);
+    prepareWindow(bob, 800, 600);
+    prepareWindow(carol, 800, 600);
 
     FrameRecorder recorder(frameDir, &serverWindow, &alice, &bob, &carol);
     recorder.start();
