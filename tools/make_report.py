@@ -22,6 +22,7 @@ import docx
 from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
@@ -360,6 +361,24 @@ def clear_body_cell(cell, keep=29):
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(2)
         p.paragraph_format.line_spacing = 1.25
+
+
+def remove_reference_images(cell):
+    """删除模板中的参考界面图片及标签，报告里的截图全部由本机实际运行获取。"""
+    for p in list(cell.paragraphs):
+        element = p._element
+        has_image = bool(element.findall(".//" + qn("w:drawing")) or
+                         element.findall(".//" + qn("w:pict")))
+        if has_image or p.text.strip() in ("客户端页面", "服务器页面"):
+            element.getparent().remove(element)
+
+    for p in cell.paragraphs:
+        if "界面设计可以参考" in p.text:
+            for run in list(p.runs):
+                run._element.getparent().remove(run._element)
+            run = p.add_run("界面设计参考任务书布局并结合本机实际运行进行优化；"
+                            "本报告中的全部运行截图均由本机程序窗口实时获取。")
+            set_run_font(run, color=RGBColor(0, 0, 0))
 
 
 def update_environment(cell):
@@ -801,6 +820,19 @@ def build_summary_section(b):
            "“正常路径看不出问题、异常路径才暴露”的地方。")
 
 
+def drop_unused_images(document):
+    """删除不再被正文引用的图片关系，避免模板参考图仍残留在 docx 包内。"""
+    used = set()
+    for node in document.element.iter():
+        for attr in (qn("r:embed"), qn("r:link"), qn("r:id")):
+            value = node.get(attr)
+            if value:
+                used.add(value)
+    for rId, rel in list(document.part.rels.items()):
+        if rel.reltype == RT.IMAGE and rId not in used:
+            document.part.drop_rel(rId)
+
+
 def blacken_hyperlinks(document):
     """模板里的超链接没有显式颜色、会继承 Hyperlink 样式的蓝色，这里统一改为黑色。"""
     for hyperlink in document.element.body.iter(qn("w:hyperlink")):
@@ -842,6 +874,7 @@ def main():
 
     body_cell = table.rows[4].cells[0]
     clear_body_cell(body_cell, keep=29)
+    remove_reference_images(body_cell)
     update_environment(body_cell)
     builder = ReportBuilder(body_cell)
 
@@ -850,6 +883,7 @@ def main():
     build_test_section(builder)
     build_summary_section(builder)
     blacken_hyperlinks(document)
+    drop_unused_images(document)
 
     document.save(args.output)
     print("已生成：%s" % args.output)
