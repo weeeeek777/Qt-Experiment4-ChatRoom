@@ -42,7 +42,7 @@ Qt 6 多线程聊天室 · 实验四《多线程程序设计》课程设计。�
 | ![退出后列表](docs/screenshots/07_after_user_left.png) | ![服务器停止](docs/screenshots/08_client_server_stopped.png) |
 
 更多截图见 [docs/screenshots](docs/screenshots)，自动化测试报告见 [docs/test_report.txt](docs/test_report.txt)，
-测试演示视频见 [docs/demo_video.mp4](docs/demo_video.mp4)（约 51 秒，H.264 MP4，8 fps，1600×1200；可用 `scripts/run_demo.bat` 重新录制生成）。
+测试演示视频见 [docs/demo_video.mp4](docs/demo_video.mp4)（约 52 秒，H.264 MP4，8 fps，1600×1200；可用 `scripts/run_demo.bat` 重新录制生成）。
 
 ## 工程结构
 
