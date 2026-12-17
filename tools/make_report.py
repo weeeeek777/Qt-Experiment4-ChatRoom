@@ -556,10 +556,10 @@ def build_steps(b, shots):
            "异常掉线都被明确记录。")
     b.code("\n".join([
         "[20:00:05.766] [INFO] 新连接 #4 已接入线程池（活动线程 3/32）",
-        "[20:00:05.819] [WARN] 连接 #4 登录被拒绝：昵称“bob”已被使用，请更换一个",
+        "[20:00:05.819] [WARN] 连接 #4 登录被拒绝：昵称“luoo”已被使用，请更换一个",
         "[20:00:05.889] [INFO] 连接 #4 断开（登录被拒绝），该连接尚未登录",
         "[20:00:06.428] [INFO] 新连接 #5 已接入线程池（活动线程 3/32）",
-        "[20:00:06.465] [INFO] 用户 ghost 登录成功（连接 #5），当前在线 4 人：alice、bob、carol、ghost",
+        "[20:00:06.465] [INFO] 用户 ghost 登录成功（连接 #5），当前在线 4 人：luo、luoo、luooo、ghost",
         "[20:00:06.730] [INFO] 用户 ghost 下线（The remote host closed the connection），剩余在线 3 人",
     ]), "运行日志节选：重名登录拒绝与客户端异常断开（对应图 6）")
     b.image(os.path.join(shots, "06_server_abnormal_disconnect.png"),
@@ -610,7 +610,7 @@ def build_steps(b, shots):
     b.code(read_code("client/chatclient.cpp", 106, 123),
            "代码 23　客户端主动退出：先发 logout 再静默断开，不误报异常")
     b.image(os.path.join(shots, "07_after_user_left.png"),
-            "图 8　bob 主动退出后，alice 的在线用户列表由 3 人更新为 2 人")
+            "图 8　luoo 主动退出后，luo 的在线用户列表由 3 人更新为 2 人")
     b.image(os.path.join(shots, "08_client_server_stopped.png"),
             "图 9　服务器停止后客户端自动回到登录页并显示“服务器已停止，连接已断开”")
     b.image(os.path.join(shots, "09_server_stopped.png"),
@@ -677,7 +677,7 @@ def build_test_section(b):
             ["2", "testBroadcastToThreeClients", "3 个客户端在线，广播每个客户端恰好收到一次；伪造 sender 被服务器覆盖"],
             ["3", "testPrivateMessageRouting", "私聊只到目标和发送者回显，第三方收不到；给自己/离线目标报错"],
             ["4", "testNicknameRejection", "重名、空昵称、空格、超长、双引号均被拒绝，客户端得到原因"],
-            ["5", "testActiveLogout", "bob 主动退出后，user_left/userlist/system 正确，其他人列表更新；同名可重登"],
+            ["5", "testActiveLogout", "客户端主动退出后，user_left/userlist/system 正确，其他人列表更新；同名可重登"],
             ["6", "testAbnormalDisconnect", "ghost 连接被 abort 后服务器仍存活、列表恢复；未登录连接断开不误报用户"],
             ["7", "testRapidMessages", "3 个客户端各连续发送 100 帧（共 300 条），无重复、无遗漏、无粘包"],
             ["8", "testMalformedFrames", "非法 JSON、未知 type、超 64KB、字段类型错误均被拒绝且不影响其他客户端"],
@@ -709,22 +709,24 @@ def build_test_section(b):
     b.code("\n".join([
         "[20:00:02.256] [INFO] 服务器已启动，监听 0.0.0.0:52022（线程池最多 32 个连接线程）",
         "[20:00:02.774] [INFO] 新连接 #1 已接入线程池（活动线程 0/32）",
-        "[20:00:02.874] [INFO] 用户 alice 登录成功（连接 #1），当前在线 1 人：alice",
-        "[20:00:03.026] [INFO] 用户 bob 登录成功（连接 #2），当前在线 2 人：alice、bob",
-        "[20:00:03.180] [INFO] 用户 carol 登录成功（连接 #3），当前在线 3 人：alice、bob、carol",
-        "[20:00:03.618] [INFO] 广播 alice → 3 个客户端：大家好，我是 alice，欢迎来到聊天室！",
-        "[20:00:03.697] [INFO] 广播 bob → 3 个客户端：收到～ 界面很流畅，消息马上就到了。",
-        "[20:00:04.481] [INFO] 私聊 alice → bob：bob，私聊：晚上一起复习网络编程？",
-        "[20:00:05.819] [WARN] 连接 #4 登录被拒绝：昵称“bob”已被使用，请更换一个",
-        "[20:00:06.465] [INFO] 用户 ghost 登录成功（连接 #5），当前在线 4 人：alice、bob、carol、ghost",
+        "[20:00:02.874] [INFO] 用户 luo 登录成功（连接 #1），当前在线 1 人：luo",
+        "[20:00:03.026] [INFO] 用户 luoo 登录成功（连接 #2），当前在线 2 人：luo、luoo",
+        "[20:00:03.180] [INFO] 用户 luooo 登录成功（连接 #3），当前在线 3 人：luo、luoo、luooo",
+        "[20:00:03.618] [INFO] 广播 luo → 3 个客户端：你好",
+        "[20:00:03.697] [INFO] 广播 luoo → 3 个客户端：大家好",
+        "[20:00:03.775] [INFO] 广播 luooo → 3 个客户端：天气如何，吃了没",
+        "[20:00:04.481] [INFO] 私聊 luo → luoo：周末有空吗",
+        "[20:00:04.549] [INFO] 私聊 luoo → luo：有，去哪",
+        "[20:00:05.819] [WARN] 连接 #4 登录被拒绝：昵称“luoo”已被使用，请更换一个",
+        "[20:00:06.465] [INFO] 用户 ghost 登录成功（连接 #5），当前在线 4 人：luo、luoo、luooo、ghost",
         "[20:00:06.730] [INFO] 用户 ghost 下线（The remote host closed the connection），剩余在线 3 人",
-        "[20:00:07.775] [INFO] 用户 bob 请求退出聊天室",
-        "[20:00:07.794] [INFO] 用户 bob 下线（客户端主动退出），剩余在线 2 人",
+        "[20:00:07.775] [INFO] 用户 luoo 请求退出聊天室",
+        "[20:00:07.794] [INFO] 用户 luoo 下线（客户端主动退出），剩余在线 2 人",
         "[20:00:37.373] [INFO] 服务器已停止，断开 2 个客户端连接，线程池清空=是",
     ]), "服务器日志证据：多客户端、广播、重名、异常断线、主动退出、停服（对应图 4–图 10）")
     b.body("测试视频 docs/demo_video.mp4 是对真实窗口的自动重放，时长约 52 秒（416 帧），分辨率 1600×1200，"
-           "8fps，H.264 编码，共 17 个阶段。视频依次展示：服务器启动、alice/bob/carol 登录、三人广播、"
-           "私聊、重名登录失败、ghost 异常断线、bob 主动退出（用户列表从 3 人变为 2 人）、服务器停止"
+           "8fps，H.264 编码，共 17 个阶段。视频依次展示：服务器启动、luo/luoo/luooo 登录、三人广播、"
+           "私聊、重名登录失败、ghost 异常断线、luoo 主动退出（用户列表从 3 人变为 2 人）、服务器停止"
            "（客户端回到登录页并显示原因）、同端口重启后重新连接，以及 Git 提交历史。录制和编码工具"
            "见 tools/demo_main.cpp 与 tools/encode_main.cpp，脚本为 scripts/run_demo.bat。")
     b.body("由于报告文档不方便直接播放视频，视频文件单独提交到作业系统；报告中的图 1–图 10 就是该"
@@ -742,7 +744,7 @@ def build_summary_section(b):
              "如果工作线程的超时尚未结束，线程仍可能访问会话对象。修改为检查返回值，超时后记录 WARN "
              "并再次 waitForDone()，确认线程池清空后才删除会话；随后用停服/重启测试反复验证。")
     b.bullet("用户列表顺序：测试最初假设重登后用户顺序仍是原顺序，实际服务器按加入顺序维护列表，"
-             "重登的 bob 排到末尾。改为断言“用户集合一致且顺序等于加入顺序”，并在 12 个客户端并发登录时"
+             "重登的客户端排到末尾。改为断言“用户集合一致且顺序等于加入顺序”，并在 12 个客户端并发登录时"
              "以服务器最终 users() 为基准比较每个客户端的列表快照，因为并发登录的先后本身不确定。")
     b.bullet("界面文字颜色：在深色系统主题下，用户列表和服务器统计行出现白字白底看不见的问题。"
              "在 QSS 和代码中显式给列表项、统计标签设置深色文字，截图确认可见。")

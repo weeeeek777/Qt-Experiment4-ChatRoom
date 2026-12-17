@@ -68,13 +68,13 @@ quint16 reserveFreePort()
 class FrameRecorder
 {
 public:
-    FrameRecorder(const QString &directory, ServerWindow *server, ClientWindow *alice,
-                  ClientWindow *bob, ClientWindow *carol)
+    FrameRecorder(const QString &directory, ServerWindow *server, ClientWindow *luo,
+                  ClientWindow *luoo, ClientWindow *luooo)
         : m_directory(directory)
         , m_server(server)
-        , m_alice(alice)
-        , m_bob(bob)
-        , m_carol(carol)
+        , m_luo(luo)
+        , m_luoo(luoo)
+        , m_luooo(luooo)
     {
         QDir().mkpath(directory);
         m_timer.setInterval(125);
@@ -183,11 +183,11 @@ private:
     {
         drawSlot(painter, m_server, QRect(90, 160, 675, 465), QStringLiteral("服务器 · ServerWindow"),
                  QColor(QStringLiteral("#0f766e")));
-        drawSlot(painter, m_alice, QRect(860, 160, 645, 465), QStringLiteral("客户端 alice"),
+        drawSlot(painter, m_luo, QRect(860, 160, 645, 465), QStringLiteral("客户端 luo"),
                  QColor(QStringLiteral("#1d4ed8")));
-        drawSlot(painter, m_bob, QRect(90, 677, 645, 465), QStringLiteral("客户端 bob"),
+        drawSlot(painter, m_luoo, QRect(90, 677, 645, 465), QStringLiteral("客户端 luoo"),
                  QColor(QStringLiteral("#7c3aed")));
-        drawSlot(painter, m_carol, QRect(860, 677, 645, 465), QStringLiteral("客户端 carol"),
+        drawSlot(painter, m_luooo, QRect(860, 677, 645, 465), QStringLiteral("客户端 luooo"),
                  QColor(QStringLiteral("#b45309")));
     }
 
@@ -274,9 +274,9 @@ private:
 
     QString m_directory;
     ServerWindow *m_server = nullptr;
-    ClientWindow *m_alice = nullptr;
-    ClientWindow *m_bob = nullptr;
-    ClientWindow *m_carol = nullptr;
+    ClientWindow *m_luo = nullptr;
+    ClientWindow *m_luoo = nullptr;
+    ClientWindow *m_luooo = nullptr;
     QTimer m_timer;
     QElapsedTimer m_clock;
     QFile m_timeFile;
@@ -334,15 +334,15 @@ int main(int argc, char *argv[])
     }
 
     ServerWindow serverWindow;
-    ClientWindow alice;
-    ClientWindow bob;
-    ClientWindow carol;
+    ClientWindow luo;
+    ClientWindow luoo;
+    ClientWindow luooo;
     prepareWindow(serverWindow, 800, 560);
-    prepareWindow(alice, 800, 600);
-    prepareWindow(bob, 800, 600);
-    prepareWindow(carol, 800, 600);
+    prepareWindow(luo, 800, 600);
+    prepareWindow(luoo, 800, 600);
+    prepareWindow(luooo, 800, 600);
 
-    FrameRecorder recorder(frameDir, &serverWindow, &alice, &bob, &carol);
+    FrameRecorder recorder(frameDir, &serverWindow, &luo, &luoo, &luooo);
     recorder.start();
 
     const auto loggedIn = [](ClientWindow &w) {
@@ -373,69 +373,69 @@ int main(int argc, char *argv[])
     }
     hold(1900);
 
-    caption(QStringLiteral("alice 登录：服务器校验昵称，返回 login_ok 与用户列表"));
-    if (!login(alice, QStringLiteral("alice"))) {
-        qCritical("alice 登录超时");
+    caption(QStringLiteral("luo 登录：服务器校验昵称，返回 login_ok 与用户列表"));
+    if (!login(luo, QStringLiteral("luo"))) {
+        qCritical("luo 登录超时");
         return 1;
     }
     hold(1500);
 
-    caption(QStringLiteral("bob 登录：服务器广播 userlist，所有客户端同步更新"));
-    if (!login(bob, QStringLiteral("bob"))) {
-        qCritical("bob 登录超时");
+    caption(QStringLiteral("luoo 登录：服务器广播 userlist，所有客户端同步更新"));
+    if (!login(luoo, QStringLiteral("luoo"))) {
+        qCritical("luoo 登录超时");
         return 1;
     }
     hold(1500);
 
-    caption(QStringLiteral("carol 登录：3 个客户端同时在线，用户列表完全一致"));
-    if (!login(carol, QStringLiteral("carol"))
+    caption(QStringLiteral("luooo 登录：3 个客户端同时在线，用户列表完全一致"));
+    if (!login(luooo, QStringLiteral("luooo"))
         || !waitFor([&] {
-               return alice.client()->users().size() == 3 && bob.client()->users().size() == 3
-                   && carol.client()->users().size() == 3;
+               return luo.client()->users().size() == 3 && luoo.client()->users().size() == 3
+                   && luooo.client()->users().size() == 3;
            })) {
-        qCritical("carol 登录或用户列表同步超时");
+        qCritical("luooo 登录或用户列表同步超时");
         return 1;
     }
     hold(1900);
 
-    caption(QStringLiteral("广播消息：alice 发言，3 个客户端各收到一次，不重复不遗漏"));
-    alice.sendFromUi(QStringLiteral("大家好，我是 alice，欢迎来到聊天室！"));
-    if (!waitFor([&] { return messageView(bob)->toPlainText().contains(QStringLiteral("欢迎来到聊天室")); })
-        || !waitFor([&] { return messageView(carol)->toPlainText().contains(QStringLiteral("欢迎来到聊天室")); })) {
+    caption(QStringLiteral("广播消息：luo 发言，3 个客户端各收到一次，不重复不遗漏"));
+    luo.sendFromUi(QStringLiteral("你好"));
+    if (!waitFor([&] { return messageView(luoo)->toPlainText().contains(QStringLiteral("你好")); })
+        || !waitFor([&] { return messageView(luooo)->toPlainText().contains(QStringLiteral("你好")); })) {
         qCritical("广播消息未到达所有客户端");
         return 1;
     }
     hold(1800);
 
-    caption(QStringLiteral("bob 发言：服务器逐条记录广播目标数，客户端界面保持流畅"));
-    bob.sendFromUi(QStringLiteral("收到～ 界面很流畅，消息马上就到了。"));
-    if (!waitFor([&] { return messageView(carol)->toPlainText().contains(QStringLiteral("界面很流畅")); })
-        || !waitFor([&] { return messageView(alice)->toPlainText().contains(QStringLiteral("界面很流畅")); })) {
-        qCritical("bob 广播未到达");
+    caption(QStringLiteral("luoo 发言：服务器逐条记录广播目标数，客户端界面保持流畅"));
+    luoo.sendFromUi(QStringLiteral("大家好"));
+    if (!waitFor([&] { return messageView(luooo)->toPlainText().contains(QStringLiteral("大家好")); })
+        || !waitFor([&] { return messageView(luo)->toPlainText().contains(QStringLiteral("大家好")); })) {
+        qCritical("luoo 广播未到达");
         return 1;
     }
     hold(1800);
 
-    caption(QStringLiteral("carol 发言：三个客户端看到同一份消息，服务器日志实时刷新"));
-    carol.sendFromUi(QStringLiteral("服务器广播正常，三个人的用户列表一致。"));
-    if (!waitFor([&] { return messageView(alice)->toPlainText().contains(QStringLiteral("用户列表一致")); })) {
-        qCritical("carol 广播未到达");
+    caption(QStringLiteral("luooo 发言：三个客户端看到同一份消息，服务器日志实时刷新"));
+    luooo.sendFromUi(QStringLiteral("天气如何，吃了没"));
+    if (!waitFor([&] { return messageView(luo)->toPlainText().contains(QStringLiteral("天气如何，吃了没")); })) {
+        qCritical("luooo 广播未到达");
         return 1;
     }
     hold(1800);
 
-    caption(QStringLiteral("选做·私聊：alice 发给 bob，只有发送者和目标能收到"));
-    alice.sendFromUi(QStringLiteral("bob，私聊：晚上一起复习网络编程？"), QStringLiteral("bob"));
-    if (!waitFor([&] { return messageView(bob)->toPlainText().contains(QStringLiteral("私聊（alice → 我）")); })) {
-        qCritical("私聊未到达 bob");
+    caption(QStringLiteral("选做·私聊：luo 发给 luoo，只有发送者和目标能收到"));
+    luo.sendFromUi(QStringLiteral("周末有空吗"), QStringLiteral("luoo"));
+    if (!waitFor([&] { return messageView(luoo)->toPlainText().contains(QStringLiteral("私聊（luo → 我）")); })) {
+        qCritical("私聊未到达 luoo");
         return 1;
     }
     hold(1700);
 
-    caption(QStringLiteral("私聊回复：bob 回给 alice，服务器只中转给双方并回显"));
-    bob.sendFromUi(QStringLiteral("好呀，八点图书馆见。"), QStringLiteral("alice"));
-    if (!waitFor([&] { return messageView(alice)->toPlainText().contains(QStringLiteral("私聊（bob → 我）")); })) {
-        qCritical("私聊回复未到达 alice");
+    caption(QStringLiteral("私聊回复：luoo 回给 luo，服务器只中转给双方并回显"));
+    luoo.sendFromUi(QStringLiteral("有，去哪"), QStringLiteral("luo"));
+    if (!waitFor([&] { return messageView(luo)->toPlainText().contains(QStringLiteral("私聊（luoo → 我）")); })) {
+        qCritical("私聊回复未到达 luo");
         return 1;
     }
     hold(1800);
@@ -456,17 +456,17 @@ int main(int argc, char *argv[])
     hold(1400);
     ghost.abort();
     if (!waitFor([&] { return serverWindow.chatServer()->userCount() == 3
-                              && alice.client()->users().size() == 3; })) {
+                              && luo.client()->users().size() == 3; })) {
         qCritical("ghost 异常断开后用户列表未恢复");
         return 1;
     }
     hold(1900);
 
-    caption(QStringLiteral("主动退出：bob 点击退出，其他客户端的用户列表同步变为 2 人"));
-    bob.findChild<QPushButton *>(QStringLiteral("exitButton"))->click();
-    if (!waitFor([&] { return alice.client()->users().size() == 2
-                              && alice.findChild<QListWidget *>(QStringLiteral("userList"))->count() == 2; })) {
-        qCritical("bob 退出后用户列表未同步");
+    caption(QStringLiteral("主动退出：luoo 点击退出，其他客户端的用户列表同步变为 2 人"));
+    luoo.findChild<QPushButton *>(QStringLiteral("exitButton"))->click();
+    if (!waitFor([&] { return luo.client()->users().size() == 2
+                              && luo.findChild<QListWidget *>(QStringLiteral("userList"))->count() == 2; })) {
+        qCritical("luoo 退出后用户列表未同步");
         return 1;
     }
     hold(2200);
@@ -474,8 +474,8 @@ int main(int argc, char *argv[])
     caption(QStringLiteral("停止服务器：客户端收到 shutdown 通知，返回登录页并显示中文原因"));
     serverWindow.chatServer()->stop();
     if (!waitFor([&] {
-            return !loggedIn(alice) && !loggedIn(carol)
-                && alice.findChild<QLabel *>(QStringLiteral("loginStatus"))->text().contains(
+            return !loggedIn(luo) && !loggedIn(luooo)
+                && luo.findChild<QLabel *>(QStringLiteral("loginStatus"))->text().contains(
                     QStringLiteral("服务器已停止"));
         })) {
         qCritical("停服通知未到达客户端");
@@ -488,10 +488,10 @@ int main(int argc, char *argv[])
         qCritical("服务器重启失败");
         return 1;
     }
-    if (!login(alice, QStringLiteral("alice")) || !login(bob, QStringLiteral("bob"))
-        || !login(carol, QStringLiteral("carol"))
+    if (!login(luo, QStringLiteral("luo")) || !login(luoo, QStringLiteral("luoo"))
+        || !login(luooo, QStringLiteral("luooo"))
         || !waitFor([&] {
-               return alice.client()->users().size() == 3 && carol.client()->users().size() == 3;
+               return luo.client()->users().size() == 3 && luooo.client()->users().size() == 3;
            })) {
         qCritical("重连失败");
         return 1;
