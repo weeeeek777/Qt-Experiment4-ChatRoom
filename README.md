@@ -42,7 +42,7 @@ Qt 6 多线程聊天室 · 实验四《多线程程序设计》课程设计。�
 | ![退出后列表](docs/screenshots/07_after_user_left.png) | ![服务器停止](docs/screenshots/08_client_server_stopped.png) |
 
 更多截图见 [docs/screenshots](docs/screenshots)，自动化测试报告见 [docs/test_report.txt](docs/test_report.txt)，
-测试演示视频见 [docs/demo_video.mp4](docs/demo_video.mp4)（约 50 秒，H.264 MP4，8 fps，1600×1200；可用 `scripts/run_demo.bat` 重新录制生成）。
+测试演示视频见 [docs/demo_video.mp4](docs/demo_video.mp4)（约 49 秒，H.264 MP4，8 fps，1600×1200；可用 `scripts/run_demo.bat` 重新录制生成）。
 
 ## 工程结构
 
@@ -215,7 +215,7 @@ build\tests\Debug\ChatTests.exe -o docs\test_report.raw.txt,txt
 并把窗口截图保存到 `docs/screenshots/`。截图工具不依赖人工操作，便于在报告中保持截图一致。
 
 `scripts\run_demo.bat` 会自动完成演示视频的录制：`ChatDemo` 用真实服务器窗口与 3 个客户端窗口按时间线执行
-17 个步骤（约 50 秒），`ChatVideoEncoder` 再按时间戳把抓取的帧重采样为 8 fps 的 H.264 MP4。
+17 个步骤（约 49 秒），`ChatVideoEncoder` 再按时间戳把抓取的帧重采样为 8 fps 的 H.264 MP4。
 视频 `docs/demo_video.mp4` 展示的操作包括：三客户端登录、广播、加入/退出后用户列表变化、
 客户端异常断开、私聊（选做）、服务器停止与同端口重启重连、线程池并发展示、Git 提交历史与自动化测试结果。
 也可以在 Qt Creator 里按上面“启动顺序”手动演示。

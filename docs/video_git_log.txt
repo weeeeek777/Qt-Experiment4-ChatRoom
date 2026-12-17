@@ -1,8 +1,8 @@
-b5db078 (HEAD -> main) demo: 演示改用 luo/luoo/luooo 并精简聊天内容
-9e4b484 (origin/main) docs: 报告移除模板参考图，仅保留本机运行截图
+0ef4c91 (HEAD -> main) demo: 将第三条公开消息改为你们好
+13e844f (origin/main) demo: 按新昵称与短消息重录演示视频
+b5db078 demo: 演示改用 luo/luoo/luooo 并精简聊天内容
+9e4b484 docs: 报告移除模板参考图，仅保留本机运行截图
 316bd76 docs: 撤回实验报告更新，仅保留界面修改
 445f7c0 docs: README 指向简洁界面版实验报告
 21a7bd7 docs: 更新 Git 提交历史
 c68a421 docs: 按简洁界面重录演示视频并同步说明
-d9e1e3d ui: 按任务书参考图简化客户端与服务器界面
-e81b25d docs: 报告文档颜色改为黑色（仅报告生成器）
