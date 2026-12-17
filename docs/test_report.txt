@@ -1,0 +1,29 @@
+********* Start testing of ChatTests *********
+Config: Using QtTest library 6.11.2, Qt 6.11.2 (x86_64-little_endian-llp64 shared (dynamic) debug build; by MSVC 2022), windows 11
+QINFO  : ChatTests::initTestCase() Qt 版本: 6.11.2  平台插件: "offscreen"
+PASS   : ChatTests::initTestCase()
+PASS   : ChatTests::testProtocolValidation()
+PASS   : ChatTests::testBroadcastToThreeClients()
+PASS   : ChatTests::testPrivateMessageRouting()
+PASS   : ChatTests::testNicknameRejection()
+PASS   : ChatTests::testActiveLogout()
+PASS   : ChatTests::testAbnormalDisconnect()
+PASS   : ChatTests::testRapidMessages()
+PASS   : ChatTests::testMalformedFrames()
+PASS   : ChatTests::testStopAndRestart()
+QINFO  : ChatTests::testTwelveClients() 12 客户端并发时线程池: active = 12 , max = 32
+PASS   : ChatTests::testTwelveClients()
+PASS   : ChatTests::testChatClientCore()
+PASS   : ChatTests::testChatClientConnectionFailureAndTimeout()
+QWARN  : ChatTests::testGuiClientSmoke() QFontDatabase: Cannot find font directory D:/Qt/6.11.2/msvc2022_64/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
+QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
+QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
+QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
+QWARN  : ChatTests::testGuiClientSmoke() This plugin does not support propagateSizeHints()
+QINFO  : ChatTests::testGuiClientSmoke() GUI 测试期间事件循环心跳触发次数: 33
+PASS   : ChatTests::testGuiClientSmoke()
+PASS   : ChatTests::cleanupTestCase()
+Totals: 15 passed, 0 failed, 0 skipped, 0 blacklisted, 14754ms
+********* Finished testing of ChatTests *********
