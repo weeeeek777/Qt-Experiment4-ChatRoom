@@ -417,8 +417,8 @@ int main(int argc, char *argv[])
     hold(1800);
 
     caption(QStringLiteral("luooo 发言：三个客户端看到同一份消息，服务器日志实时刷新"));
-    luooo.sendFromUi(QStringLiteral("天气如何，吃了没"));
-    if (!waitFor([&] { return messageView(luo)->toPlainText().contains(QStringLiteral("天气如何，吃了没")); })) {
+    luooo.sendFromUi(QStringLiteral("你们好"));
+    if (!waitFor([&] { return messageView(luo)->toPlainText().contains(QStringLiteral("你们好")); })) {
         qCritical("luooo 广播未到达");
         return 1;
     }

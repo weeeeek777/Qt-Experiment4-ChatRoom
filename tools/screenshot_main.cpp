@@ -174,10 +174,10 @@ int main(int argc, char *argv[])
         qCritical("广播消息未到达 luooo");
         return 1;
     }
-    luooo.sendFromUi(QStringLiteral("天气如何，吃了没"));
+    luooo.sendFromUi(QStringLiteral("你们好"));
     if (!waitFor([&] {
             return luo.findChild<QTextBrowser *>(QStringLiteral("messageView"))->toPlainText().contains(
-                QStringLiteral("天气如何，吃了没"));
+                QStringLiteral("你们好"));
         })) {
         qCritical("广播消息未到达 luo");
         return 1;
